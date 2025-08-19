@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Array Web App</title>
+</head>
+<body>
+  <h2>JavaScript Array Operations</h2>
+
+  <input type="text" id="itemInput" placeholder="Enter item">
+  <button onclick="addItem()">Add</button>
+  <button onclick="removeItem()">Remove</button>
+  <button onclick="sortArray()">Sort</button>
+  <button onclick="reverseArray()">Reverse</button>
+  <button onclick="showLength()">Length</button>
+  <button onclick="searchItem()">Search</button>
+
+  <div id="output">Array: []</div>
+
+  <script>
+    let arr = [];
+
+    function displayArray() {
+      document.getElementById("output").innerText = "Array: " + JSON.stringify(arr);
+    }
+
+    function addItem() {
+      let item = document.getElementById("itemInput").value;
+      if(item) {
+        arr.push(item);
+        displayArray();
+        document.getElementById("itemInput").value = "";
+      }
+    }
+
+    function removeItem() {
+      let item = document.getElementById("itemInput").value;
+      let index = arr.indexOf(item);
+      if(index > -1) {
+        arr.splice(index, 1);
+        displayArray();
+      } else {
+        alert("Item not found!");
+      }
+    }
+
+    function sortArray() {
+      arr.sort();
+      displayArray();
+    }
+
+    function reverseArray() {
+      arr.reverse();
+      displayArray();
+    }
+
+    function showLength() {
+      alert("Length of array: " + arr.length);
+    }
+
+    function searchItem() {
+      let item = document.getElementById("itemInput").value;
+      if(arr.includes(item)) {
+        alert(item + " found in array!");
+      } else {
+        alert(item + " not found.");
+      }
+    }
+  </script>
+</body>
+</html>
