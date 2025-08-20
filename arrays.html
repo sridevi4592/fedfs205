@@ -8,12 +8,13 @@
     <script>
         document.write("<h2>Creating Arrays</h2>");
         let fruits = ["Apple", "Banana", "Mango"];
-        document.write("Fruits: " + fruits + "<br><br>");
+        document.write(typeof fruits);
+        document.write("Fruits: " +fruits + "<br><br>");
 
         let values = [10,20,30,40,50];
         console.table(values);
 
-        let mixed = ["fedf","205","c521a"];
+        let mixed = ["fedf","205","c521a",{name:"sri"}];
         document.write("Mixed values: " + mixed + "<br><br>");
 
         document.write("<h2>push() - Add element at end</h2>");
@@ -22,7 +23,7 @@
 
         document.write("<h2>pop() - Remove last element</h2>");
         fruits.pop();
-        document.write(fruits + "<br><br>");
+        document.write(fruits + "<br><br >");
 
         let myList = fruits.toString();
         document.write(myList + "<br><br>");
@@ -46,6 +47,8 @@
 
         document.write("<h2>splice() - Add/Remove elements</h2>");
         allFruits.splice(2, 1, "Kiwi");
+        document.write(allFruits + "<br><br>");
+        allFruits.splice(-2,1);
         document.write(allFruits + "<br><br>");
 
         document.write("<h2>indexOf() & lastIndexOf()</h2>");
