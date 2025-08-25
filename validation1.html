@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation Example</title>
+</head>
+<body>
+  <h2>Registration Form</h2>
+
+  <form name="myForm" onsubmit="return validateForm()">
+    <label>Username:</label>
+    <input type="text" name="username"><br><br>
+
+    <label>Email:</label>
+    <input type="text" name="email"><br><br>
+
+    <label>Password:</label>
+    <input type="password" name="password"><br><br>
+
+    <label>Age:</label>
+    <input type="text" name="age"><br><br>
+
+    <input type="submit" value="Register">
+  </form>
+
+  <script>
+    function validateForm() {
+      let uname = document.forms["myForm"]["username"].value;
+      let email = document.forms["myForm"]["email"].value;
+      let pass = document.forms["myForm"]["password"].value;
+      let age = document.forms["myForm"]["age"].value;
+
+      // Username must not be empty
+      if (uname === "") {
+        alert("Username must be filled out");
+        return false;
+      }
+
+      // Simple email check
+      if (email === "" || !email.includes("@")) {
+        alert("Please enter a valid email");
+        return false;
+      }
+
+      // Password validation: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special char
+      let passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+      if (!passwordPattern.test(pass)) {
+        alert("Password must be at least 8 characters long and include:\n- One uppercase letter\n- One lowercase letter\n- One number\n- One special character");
+        return false;
+      }
+
+      // Age must be a number greater than 0
+      if (isNaN(age) || age <= 0) {
+        alert("Please enter a valid age");
+        return false;
+      }
+
+      // If everything is valid
+      alert("Form submitted successfully!");
+      return true;
+    }
+  </script>
+</body>
+</html>

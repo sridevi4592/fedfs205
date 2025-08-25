@@ -5,13 +5,22 @@
 </head>
 <body>
   <h2>Welcome Page (Session Storage)</h2>
-
   <input type="text" id="username" placeholder="Enter your name">
   <button onclick="saveName()">Save Name</button>
-
   <p id="greeting"></p>
-
   <script>
+    function saveName() {
+      let name = document.getElementById("username").value;
+      if (name === "") {
+        alert("Please enter your name!");
+        return;
+      }
+      // Save to sessionStorage
+      sessionStorage.setItem("username", name);
+      document.getElementById("greeting").textContent = "Hello, " + name ;
+    }
+    
+
     // Show saved name when page loads
     window.onload = function() {
       let savedName = sessionStorage.getItem("username");
@@ -20,18 +29,6 @@
       }
     };
 
-    function saveName() {
-      let name = document.getElementById("username").value;
-      if (name === "") {
-        alert("Please enter your name!");
-        return;
-      }
-
-      // Save to sessionStorage
-      sessionStorage.setItem("username", name);
-
-      document.getElementById("greeting").textContent = "Hello, " + name ;
-    }
   </script>
 </body>
 </html>
