@@ -19,7 +19,7 @@
 
       let isValid = true;
 
-      let name = document.forms["myForm"]["name"].value.trim();
+      let fullname = document.forms["myForm"]["fname"].value.trim();
       let username = document.forms["myForm"]["username"].value.trim();
       let password = document.forms["myForm"]["password"].value;
       let confirmPassword = document.forms["myForm"]["confirmPassword"].value;
@@ -31,7 +31,7 @@
       let pincode = document.forms["myForm"]["pincode"].value.trim();
 
       // Name: mandatory
-      if (name === "") {
+      if (fullname === "") {
         document.getElementById("nameError").innerHTML = "Name is required";
         isValid = false;
       }
@@ -111,8 +111,8 @@
 <body>
   <h2>Registration Form</h2>
   <form name="myForm" onsubmit="validateForm(event)">
-    <label>Name: </label>
-    <input type="text" name="name">
+    <label>Full Name: </label>
+    <input type="text" name="fname">
     <span id="nameError" class="error"></span><br><br>
 
     <label>Username: </label>
