@@ -14,20 +14,21 @@
         document.write(typeof(y),"<br>");
         document.write(typeof(z),"<br>");
         var x=200;
-        document.write(x);
+        document.write(x,"<br>");
 
         var i=10;
-        document.write(i,"<br>");
+        document.write(i,"<br>");//10
         {
             var i=20;
-            document.write(i,"<br>");
+            document.write(i,"<br>");//20
         }
-        document.write(i);
+        document.write(i,"<br>");//10
         // global pollution
         let j=10;
         let k=20;
         document.write(j,"<br>");
         let a=25;
+        document.writeln(a,"<br>");
         {
             let a=35;
             document.writeln(a,"<br>");

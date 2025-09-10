@@ -1,0 +1,107 @@
+eventlistener.html                                                                                          <!DOCTYPE html>
+<html>
+<head>
+    <title>Event Listener Mini App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 30px;
+        }
+        #box {
+            width: 150px;
+            height: 150px;
+            background-color: lightblue;
+            text-align: center;
+            line-height: 150px;
+            font-weight: bold;
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+        }
+        #inputBox {
+            padding: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Event Listener Mini App</h1>
+
+    <!-- Click Event -->
+    <button id="myBtn">Click Me</button>
+    <p id="message"></p>
+
+    <!-- Mouseover Event -->
+    <div id="box">Hover me</div>
+
+    <!-- Keypress Event -->
+    <input type="text" id="inputBox" placeholder="Type something...">
+    <p id="keyInfo"></p>
+
+    <!-- Double Click Event -->
+    <button id="dblBtn">Double Click Me</button>
+
+    <!-- Reset Button -->
+    <button id="resetBtn" style="background-color: lightcoral; color: white;">Reset</button>
+
+    <script>
+        // --- Click Event ---
+        const button = document.getElementById("myBtn");
+        const message = document.getElementById("message");
+        button.addEventListener("click", function() {
+            message.textContent = "You clicked the button!";
+        });
+
+        // --- Mouseover Event ---
+        const box = document.getElementById("box");
+        box.addEventListener("mouseover", function() {
+            box.style.backgroundColor = "orange";
+            box.textContent = "Mouse Over!";
+        });
+        box.addEventListener("mouseout", function() {
+            box.style.backgroundColor = "lightblue";
+            box.textContent = "Hover me";
+        });
+
+        // --- Keypress Event ---
+        const inputBox = document.getElementById("inputBox");
+        const keyInfo = document.getElementById("keyInfo");
+        inputBox.addEventListener("keypress", function(event) {
+            keyInfo.textContent = "You pressed: " + event.key;
+        });
+
+        // --- Double Click Event ---
+        const dblBtn = document.getElementById("dblBtn");
+        dblBtn.addEventListener("dblclick", function() {
+            dblBtn.textContent = "You double-clicked!";
+        });
+
+        // --- Reset Button ---
+        const resetBtn = document.getElementById("resetBtn");
+        resetBtn.addEventListener("click", function() {
+            // Reset Click event message
+            message.textContent = "";
+
+            // Reset Box
+            box.style.backgroundColor = "lightblue";
+            box.textContent = "Hover me";
+
+            // Reset Input & Key Info
+            inputBox.value = "";
+            keyInfo.textContent = "";
+
+            // Reset Double Click button
+            dblBtn.textContent = "Double Click Me";
+
+            // Reset main button text
+            button.textContent = "Click Me";
+        });
+    </script>
+</body>
+</html>
